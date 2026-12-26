@@ -1,18 +1,11 @@
--- Phase 1, Task 1.3: which loans are old enough to have finished?
--- Run from the project folder:
---   duckdb data/loans.duckdb < sql/03_date_cutoff.sql
-
--- A. What is the snapshot date?
--- Dates are text like 'Dec-2015'. STRPTIME turns them into real dates.
--- Without it, MAX would sort by letter and return a 'Sep-...' value.
+-- dates are text, max() gives the wrong month without strptime
 SELECT
-    MAX(STRPTIME(issue_d, '%b-%Y'))::DATE      AS last_issue_month,
+    MAX(STRPTIME(issue_d, '%b-%Y'))::DATE AS last_issue_month,
     MAX(STRPTIME(last_pymnt_d, '%b-%Y'))::DATE AS last_payment_month
 FROM raw_loans
 WHERE loan_amnt IS NOT NULL;
 
--- B. When do loans become too recent to trust?
--- no_outcome = still being paid or late at the snapshot.
+-- unfinished loans by issue month
 SELECT
     STRPTIME(issue_d, '%b-%Y')::DATE AS issue_month,
     COUNT(*) AS loans,
@@ -28,8 +21,7 @@ WHERE loan_amnt IS NOT NULL
 GROUP BY issue_month
 ORDER BY issue_month;
 
--- C. How many loans are left after each rule?
--- Each step keeps the rules above it.
+-- loans left after each filter
 WITH loans AS (
     SELECT
         TRIM(term) AS term,
