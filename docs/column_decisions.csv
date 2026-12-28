@@ -1,0 +1,152 @@
+column_position,column_name,decision,role,known_when,reason
+1,id,keep,key,n/a,one per loan
+2,member_id,drop,text or id,application,empty
+3,loan_amnt,keep,feature,application,"amount asked for, credit team can lower it"
+4,funded_amnt,keep,profit,lender decision,money lent out
+5,funded_amnt_inv,drop,lender decision,lender decision,how much came from investors
+6,term,keep,row rule,application,36 months only
+7,int_rate,keep,profit,lender decision,"explains profit by risk level, not a feature"
+8,installment,drop,lender decision,lender decision,with amount and term it gives back the interest rate
+9,grade,keep,baseline,lender decision,"the rule to beat, not a feature"
+10,sub_grade,keep,baseline,lender decision,"finer version of grade, not a feature"
+11,emp_title,drop,text or id,application,"free text, too many job titles"
+12,emp_length,keep,feature,application,"years in job, blank gets its own group"
+13,home_ownership,keep,feature,application,"rent, own or mortgage"
+14,annual_inc,keep,feature,application,income the borrower reported
+15,verification_status,drop,lender decision,lender decision,"lendingclub picks whose income to check, so it carries their view of risk"
+16,issue_d,keep,row rule,lender decision,date cutoff and train/validation/test split
+17,loan_status,keep,target,after funding,"charged off or default = 1, fully paid = 0"
+18,pymnt_plan,drop,leak,after funding,set during repayment
+19,url,drop,text or id,application,just the id again
+20,desc,drop,text or id,application,"free text, almost empty by 2014"
+21,purpose,keep,feature,application,why they want the loan
+22,title,drop,text or id,application,free text version of purpose
+23,zip_code,drop,fairness,application,"location can stand in for race or income, and is us only"
+24,addr_state,drop,fairness,application,"location can stand in for race or income, and is us only"
+25,dti,keep,feature,application,monthly debt without mortgage / monthly income
+26,delinq_2yrs,keep,feature,application,late payments in last 2 years
+27,earliest_cr_line,keep,feature,application,turned into length of credit history
+28,fico_range_low,keep,feature,application,averaged with fico_range_high into one fico column
+29,fico_range_high,keep,feature,application,averaged with fico_range_low into one fico column
+30,inq_last_6mths,keep,feature,application,recent credit applications
+31,mths_since_last_delinq,keep,feature,application,"blank = never, gets its own group"
+32,mths_since_last_record,keep,feature,application,"blank = never, gets its own group"
+33,open_acc,keep,feature,application,open credit accounts
+34,pub_rec,keep,feature,application,public records such as bankruptcy
+35,revol_bal,keep,feature,application,revolving balance
+36,revol_util,keep,feature,application,share of revolving limit used
+37,total_acc,keep,feature,application,all accounts on the credit report
+38,initial_list_status,drop,lender decision,lender decision,how the loan was listed to investors
+39,out_prncp,drop,leak,after funding,balance still owed
+40,out_prncp_inv,drop,leak,after funding,balance still owed
+41,total_pymnt,keep,profit,after funding,money received
+42,total_pymnt_inv,drop,leak,after funding,"payments, investor share"
+43,total_rec_prncp,keep,profit,after funding,used to work out amount owed at default
+44,total_rec_int,drop,leak,after funding,"interest received, already inside total_pymnt"
+45,total_rec_late_fee,drop,leak,after funding,"late fees, already inside total_pymnt"
+46,recoveries,keep,profit,after funding,money recovered after charge off
+47,collection_recovery_fee,keep,profit,after funding,"cost of collecting, comes off recoveries"
+48,last_pymnt_d,drop,leak,after funding,date of last payment
+49,last_pymnt_amnt,drop,leak,after funding,last payment
+50,next_pymnt_d,drop,leak,after funding,next payment
+51,last_credit_pull_d,drop,leak,after funding,credit check after funding
+52,last_fico_range_high,drop,leak,after funding,fico after the loan started
+53,last_fico_range_low,drop,leak,after funding,fico after the loan started
+54,collections_12_mths_ex_med,drop,mostly zero,application,98.9% zero
+55,mths_since_last_major_derog,drop,overlap,application,"close to mths_since_last_delinq, r 0.72"
+56,policy_code,drop,one value,n/a,same for every loan
+57,application_type,keep,row rule,application,"individual only, joint loans appear only in 2015"
+58,annual_inc_joint,drop,mostly empty,application,joint loans only
+59,dti_joint,drop,mostly empty,application,joint loans only
+60,verification_status_joint,drop,mostly empty,application,joint loans only
+61,acc_now_delinq,drop,mostly zero,application,99.6% zero
+62,tot_coll_amt,drop,mostly zero,application,86.5% zero
+63,tot_cur_bal,keep,feature,application,total balance on all accounts
+64,open_acc_6m,drop,mostly empty,application,empty until late 2015
+65,open_act_il,drop,mostly empty,application,empty until late 2015
+66,open_il_12m,drop,mostly empty,application,empty until late 2015
+67,open_il_24m,drop,mostly empty,application,empty until late 2015
+68,mths_since_rcnt_il,drop,mostly empty,application,empty until late 2015
+69,total_bal_il,drop,mostly empty,application,empty until late 2015
+70,il_util,drop,mostly empty,application,empty until late 2015
+71,open_rv_12m,drop,mostly empty,application,empty until late 2015
+72,open_rv_24m,drop,mostly empty,application,empty until late 2015
+73,max_bal_bc,drop,mostly empty,application,empty until late 2015
+74,all_util,drop,mostly empty,application,empty until late 2015
+75,total_rev_hi_lim,drop,overlap,application,"close to revol_bal, r 0.81"
+76,inq_fi,drop,mostly empty,application,empty until late 2015
+77,total_cu_tl,drop,mostly empty,application,empty until late 2015
+78,inq_last_12m,drop,mostly empty,application,empty until late 2015
+79,acc_open_past_24mths,keep,feature,application,new accounts in last 2 years
+80,avg_cur_bal,drop,overlap,application,"close to tot_cur_bal, r 0.85"
+81,bc_open_to_buy,keep,feature,application,unused limit on bank cards
+82,bc_util,drop,overlap,application,"close to revol_util, r 0.82"
+83,chargeoff_within_12_mths,drop,mostly zero,application,99.2% zero
+84,delinq_amnt,drop,mostly zero,application,99.7% zero
+85,mo_sin_old_il_acct,drop,overlap,application,same idea as earliest_cr_line
+86,mo_sin_old_rev_tl_op,drop,overlap,application,same idea as earliest_cr_line
+87,mo_sin_rcnt_rev_tl_op,drop,overlap,application,same idea as acc_open_past_24mths
+88,mo_sin_rcnt_tl,drop,overlap,application,same idea as acc_open_past_24mths
+89,mort_acc,keep,feature,application,mortgage accounts
+90,mths_since_recent_bc,drop,overlap,application,same idea as acc_open_past_24mths
+91,mths_since_recent_bc_dlq,drop,overlap,application,"close to mths_since_last_delinq, r 0.77"
+92,mths_since_recent_inq,drop,overlap,application,same idea as inq_last_6mths
+93,mths_since_recent_revol_delinq,drop,overlap,application,"close to mths_since_last_delinq, r 0.87"
+94,num_accts_ever_120_pd,drop,overlap,application,same idea as pct_tl_nvr_dlq
+95,num_actv_bc_tl,drop,overlap,application,"close to num_actv_rev_tl, r 0.78"
+96,num_actv_rev_tl,keep,feature,application,cards and revolving accounts in use
+97,num_bc_sats,drop,overlap,application,part of open_acc
+98,num_bc_tl,drop,overlap,application,part of total_acc
+99,num_il_tl,drop,overlap,application,part of total_acc
+100,num_op_rev_tl,drop,overlap,application,"close to open_acc, r 0.81"
+101,num_rev_accts,drop,overlap,application,"close to total_acc, r 0.77"
+102,num_rev_tl_bal_gt_0,drop,overlap,application,"same as num_actv_rev_tl, r 0.99"
+103,num_sats,drop,overlap,application,"same as open_acc, r 1.00"
+104,num_tl_120dpd_2m,drop,mostly zero,application,99.9% zero
+105,num_tl_30dpd,drop,mostly zero,application,99.7% zero
+106,num_tl_90g_dpd_24m,drop,mostly zero,application,94.3% zero
+107,num_tl_op_past_12m,drop,overlap,application,"close to acc_open_past_24mths, r 0.71"
+108,pct_tl_nvr_dlq,keep,feature,application,share of accounts never late
+109,percent_bc_gt_75,drop,overlap,application,"close to revol_util, r 0.69"
+110,pub_rec_bankruptcies,keep,feature,application,bankruptcies
+111,tax_liens,drop,mostly zero,application,"97.3% zero, also counted in pub_rec"
+112,tot_hi_cred_lim,drop,overlap,application,"close to tot_cur_bal, r 0.97"
+113,total_bal_ex_mort,keep,feature,application,total debt without mortgage
+114,total_bc_limit,drop,overlap,application,"close to bc_open_to_buy, r 0.85"
+115,total_il_high_credit_limit,drop,overlap,application,"close to total_bal_ex_mort, r 0.86"
+116,revol_bal_joint,drop,mostly empty,application,joint loans only
+117,sec_app_fico_range_low,drop,mostly empty,application,joint loans only
+118,sec_app_fico_range_high,drop,mostly empty,application,joint loans only
+119,sec_app_earliest_cr_line,drop,mostly empty,application,joint loans only
+120,sec_app_inq_last_6mths,drop,mostly empty,application,joint loans only
+121,sec_app_mort_acc,drop,mostly empty,application,joint loans only
+122,sec_app_open_acc,drop,mostly empty,application,joint loans only
+123,sec_app_revol_util,drop,mostly empty,application,joint loans only
+124,sec_app_open_act_il,drop,mostly empty,application,joint loans only
+125,sec_app_num_rev_accts,drop,mostly empty,application,joint loans only
+126,sec_app_chargeoff_within_12_mths,drop,mostly empty,application,joint loans only
+127,sec_app_collections_12_mths_ex_med,drop,mostly empty,application,joint loans only
+128,sec_app_mths_since_last_major_derog,drop,mostly empty,application,joint loans only
+129,hardship_flag,drop,leak,after funding,hardship plan during repayment
+130,hardship_type,drop,leak,after funding,hardship plan during repayment
+131,hardship_reason,drop,leak,after funding,hardship plan during repayment
+132,hardship_status,drop,leak,after funding,hardship plan during repayment
+133,deferral_term,drop,leak,after funding,hardship plan during repayment
+134,hardship_amount,drop,leak,after funding,hardship plan during repayment
+135,hardship_start_date,drop,leak,after funding,hardship plan during repayment
+136,hardship_end_date,drop,leak,after funding,hardship plan during repayment
+137,payment_plan_start_date,drop,leak,after funding,hardship plan during repayment
+138,hardship_length,drop,leak,after funding,hardship plan during repayment
+139,hardship_dpd,drop,leak,after funding,hardship plan during repayment
+140,hardship_loan_status,drop,leak,after funding,hardship plan during repayment
+141,orig_projected_additional_accrued_interest,drop,leak,after funding,hardship plan during repayment
+142,hardship_payoff_balance_amount,drop,leak,after funding,hardship plan during repayment
+143,hardship_last_payment_amount,drop,leak,after funding,hardship plan during repayment
+144,disbursement_method,drop,one value,n/a,same for every loan
+145,debt_settlement_flag,drop,leak,after funding,settlement after missed payments
+146,debt_settlement_flag_date,drop,leak,after funding,settlement after missed payments
+147,settlement_status,drop,leak,after funding,settlement after missed payments
+148,settlement_date,drop,leak,after funding,settlement after missed payments
+149,settlement_amount,drop,leak,after funding,settlement after missed payments
+150,settlement_percentage,drop,leak,after funding,settlement after missed payments
+151,settlement_term,drop,leak,after funding,settlement after missed payments
